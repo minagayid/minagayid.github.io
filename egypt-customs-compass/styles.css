@@ -199,6 +199,28 @@ meter::-moz-meter-bar { background: #397288; }
   .role-icon { width: 24px; height: 24px; border-radius: 5px; font-size: 13px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel { padding: 14px; }
+  .declarations-table { margin-top: 9px; }
+  .declarations-table table, .declarations-table tbody { display: block; }
+  .declarations-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .declarations-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "reference reference" "product product" "status action";
+    gap: 4px 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8e8;
+  }
+  .declarations-table td { min-width: 0; border: 0; padding: 0; }
+  .declarations-table td:nth-child(1) { grid-area: reference; overflow-wrap: anywhere; white-space: normal; color: var(--muted); font-size: 11px; }
+  .declarations-table td:nth-child(2) { grid-area: product; overflow-wrap: anywhere; }
+  .declarations-table td:nth-child(3) { grid-area: status; align-self: center; }
+  .declarations-table td:nth-child(4) { grid-area: action; }
 }
 @media (max-width: 390px) {
   .form-layout { grid-template-columns: minmax(0, 1fr); }

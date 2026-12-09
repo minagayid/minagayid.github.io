@@ -53,6 +53,7 @@ let selectedId = "";
 let queueFilter = "today";
 let declarations = [];
 let imageUrl = "";
+let scenario;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -136,11 +137,11 @@ function quoteHtml(assessment) {
 
 function declarationTable(rows) {
   if (!rows.length) return '<p class="empty">لا توجد تصريحات ضمن هذه القائمة.</p>';
-  return `<div class="table-wrap"><table><thead><tr><th scope="col">المرجع</th><th scope="col">السلعة</th><th scope="col">الحالة</th><th scope="col">الإجراء</th></tr></thead><tbody>
-    ${rows.map(row => `<tr><td data-number><bdi>${escapeHtml(row.id)}</bdi></td>
-    <td>${escapeHtml(row.product)}<br><small>${directionLabels[row.direction] || ""} · ${escapeHtml(row.port || "منفذ غير محدد")}</small></td>
-    <td>${statusTag(row.status)}</td>
-    <td><button class="button secondary small" type="button" data-declaration="${escapeHtml(row.id)}" aria-expanded="${row.id === selectedId}">التفاصيل</button></td></tr>`).join("")}
+  return `<div class="table-wrap declarations-table"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">المرجع</th><th role="columnheader" scope="col">السلعة</th><th role="columnheader" scope="col">الحالة</th><th role="columnheader" scope="col">الإجراء</th></tr></thead><tbody role="rowgroup">
+    ${rows.map(row => `<tr role="row"><td role="cell" data-number><bdi>${escapeHtml(row.id)}</bdi></td>
+    <td role="cell">${escapeHtml(row.product)}<br><small>${directionLabels[row.direction] || ""} · ${escapeHtml(row.port || "منفذ غير محدد")}</small></td>
+    <td role="cell">${statusTag(row.status)}</td>
+    <td role="cell"><button class="button secondary small" type="button" data-declaration="${escapeHtml(row.id)}" aria-expanded="${row.id === selectedId}">التفاصيل</button></td></tr>`).join("")}
     </tbody></table></div>`;
 }
 
@@ -293,6 +294,7 @@ function tradeContextPanel() {
 
 function renderMinistry() {
   const stats = workflow.statistics(declarations);
+  scenario = undefined;
   screen.innerHTML = `${heading("لوحة مؤشرات الوزارة", "متابعة حركة الاستيراد والتصدير ضمن بيانات العرض الافتراضية.")}
     <div class="metrics">${metric("إجمالي التصاريح", stats.total)}${metric("تصاريح الاستيراد", stats.imports)}${metric("تصاريح التصدير", stats.exports)}${metric("التسويات التجريبية", stats.paymentsTotal, true)}</div>
     <div class="section-grid">
@@ -321,8 +323,7 @@ function render() {
 
 function navigate({ focus = false } = {}) {
   const hash = location.hash.slice(1);
-  if (!Object.hasOwn(routeMeta, hash) && hash) return;
-  const next = hash || "trader";
+  const next = Object.hasOwn(routeMeta, hash) ? hash : "trader";
   if (next !== route) selectedId = "";
   route = next;
 
@@ -400,6 +401,13 @@ function downloadReport() {
     ["تصاريح التصدير", stats.exports],
     ["التسويات التجريبية بالجنيه", stats.paymentsTotal]
   ];
+  if (scenario) {
+    lines.push(
+      ["تغير قيمة الواردات المفترض (٪)", scenario.delta],
+      ["قيمة فواتير الواردات في العينة (ج.م.)", scenario.declared],
+      ["قيمة الفواتير بعد السيناريو (ج.م.)", scenario.projected]
+    );
+  }
   const csv = lines.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a");
@@ -455,9 +463,10 @@ screen.addEventListener("submit", event => {
     if (event.target.id === "scenario-form") {
       const delta = Number(new FormData(event.target).get("delta"));
       const declared = declarations.filter(row => row.direction === "import").reduce((sum, row) => sum + row.value, 0);
+      scenario = { delta, declared, projected: declared * (1 + delta / 100) };
       const output = document.querySelector("#scenario-result");
       output.hidden = false;
-      output.textContent = `قيمة الفواتير في العينة ${formatMoney(declared)}، والقيمة بعد تطبيق السيناريو ${formatMoney(declared * (1 + delta / 100))}.`;
+      output.textContent = `قيمة الفواتير في العينة ${formatMoney(declared)}، والقيمة بعد تطبيق السيناريو ${formatMoney(scenario.projected)}.`;
     }
   } catch (error) {
     showNotice(handleError(error), true);
@@ -516,6 +525,10 @@ screen.addEventListener("change", event => {
 
 screen.addEventListener("input", event => {
   if (event.target.id === "historical-search") renderTariffHistory();
+  if (event.target.closest("#scenario-form")) {
+    scenario = undefined;
+    document.querySelector("#scenario-result").hidden = true;
+  }
   if (event.target.closest("#declaration-form")) {
     document.querySelector("#quote").innerHTML = '<p class="empty">احسب التقدير باستخدام أحدث القيم المدخلة.</p>';
   }
@@ -532,6 +545,14 @@ if (workflow) {
   } catch (error) {
     console.info("Local demonstration state unavailable", error);
   }
+  document.querySelector("#hero-action").addEventListener("click", event => {
+    event.preventDefault();
+    document.querySelector("#workspace").focus();
+  });
+  document.querySelector(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    document.querySelector("#main").focus();
+  });
   window.addEventListener("hashchange", () => navigate({ focus: true }));
   navigate();
 } else {
