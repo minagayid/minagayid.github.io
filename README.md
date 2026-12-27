@@ -1,8 +1,8 @@
-# Mina Gaied portfolio
+# Mina Gayid portfolio
 
 [Portfolio](https://minagayid.github.io/) · [Projects](https://minagayid.github.io/projects/) · [Benchmarks](https://minagayid.github.io/benchmarks/) · [Research](https://minagayid.github.io/research/)
 
-GitHub Pages portfolio for Mina Gaied: reliable agentic AI, healthcare context and remote opportunities. Static pages provide projects, benchmarks, research, engineering notes, about and contact.
+GitHub Pages portfolio for Mina Gayid: reliable agentic AI, healthcare context and remote opportunities. Static pages provide projects, benchmarks, research, engineering notes, about and contact.
 
 Benchmark JSON/HTML comes from Agent Eval Lab. Scores are synthetic scripted controls. ELLM rejection, weak-label imaging limits and pending evidence gates remain explicit. The home page uses local FAQ responses. It does not send visitor questions or conversation history to a remote assistant.
 
