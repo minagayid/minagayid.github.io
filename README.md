@@ -6,6 +6,10 @@ GitHub Pages portfolio for Mina Gayid: reliable agentic AI, healthcare context a
 
 Benchmark JSON/HTML comes from Agent Eval Lab. Scores are synthetic scripted controls. ELLM rejection, weak-label imaging limits and pending evidence gates remain explicit. The home page uses local FAQ responses. It does not send visitor questions or conversation history to a remote assistant.
 
+![Mina Gayid portfolio homepage with links to projects, benchmarks and research](docs/previews/overview.jpg)
+
+*[Visit the portfolio](https://minagayid.github.io/) or [open the project gallery](https://minagayid.github.io/projects/) to browse the interfaces and reports.*
+
 ## Review a project and its evidence
 
 ```mermaid
