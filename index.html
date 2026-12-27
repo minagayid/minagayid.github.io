@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mina Gaied | Reliable Agentic AI for High-Stakes Systems</title>
-  <meta name="description" content="Portfolio of Mina Gaied: patent examiner, dentist and clinic owner in Egypt working on applied AI.">
-  <meta name="author" content="Mina Gaied">
+  <title>Mina Gayid | Reliable Agentic AI for High-Stakes Systems</title>
+  <meta name="description" content="Portfolio of Mina Gayid: patent examiner, dentist and clinic owner in Egypt working on applied AI.">
+  <meta name="author" content="Mina Gayid">
   <meta name="theme-color" content="#102a43">
   <link rel="canonical" href="https://minagayid.github.io/">
-  <meta property="og:title" content="Mina Gaied | Reliable Agentic AI for High-Stakes Systems">
+  <meta property="og:title" content="Mina Gayid | Reliable Agentic AI for High-Stakes Systems">
   <meta property="og:description" content="Applied AI projects with inspectable traces, explicit permissions, source provenance and honest evaluation.">
   <meta property="og:url" content="https://minagayid.github.io/">
   <meta property="og:type" content="website">
@@ -183,14 +183,9 @@
     .chat-form { display: flex; gap: 7px; padding-top: 2px; }
     .chat-form input { min-width: 0; flex: 1; padding: 10px 11px; border: 1px solid #cddbe3; border-radius: 9px; color: var(--ink); font: .84rem Inter, sans-serif; }
     .chat-form input:disabled { background: #edf3f5; }
-    .chat-form button, .lead-form button { padding: 0 13px; border: 0; border-radius: 9px; color: #07333a; background: var(--teal); font: 700 .82rem Inter, sans-serif; cursor: pointer; }
+    .chat-form button { padding: 0 13px; border: 0; border-radius: 9px; color: #07333a; background: var(--teal); font: 700 .82rem Inter, sans-serif; cursor: pointer; }
     .chat-contact { width: 100%; margin-top: 12px; padding: 12px 0 0; border: 0; border-top: 1px solid #dbe7ec; color: var(--navy); background: transparent; font: 700 .8rem Inter, sans-serif; text-align: left; cursor: pointer; }
     .chat-contact:hover { color: var(--teal-dark); }
-    .lead-form { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dbe7ec; }
-    .lead-form p, .lead-form label { color: #55717c; font-size: .73rem; line-height: 1.45; }
-    .lead-form input:not([type="checkbox"]), .lead-form textarea { width: 100%; padding: 9px; border: 1px solid #cddbe3; border-radius: 8px; color: var(--ink); font: .8rem Inter, sans-serif; }
-    .lead-form textarea { min-height: 72px; resize: vertical; }
-    .lead-form button { min-height: 38px; }
 
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.in { opacity: 1; transform: none; }
@@ -225,7 +220,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="Mina Gaied home">Mina<span>.</span>Gaied</a>
+      <a class="brand" href="#top" aria-label="Mina Gayid home">Mina<span>.</span>Gayid</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
@@ -242,7 +237,7 @@
     <div class="wrap hero-in">
       <div class="hero-copy">
         <span class="eyebrow">Reliable Agentic AI · Healthcare context</span>
-        <h1>Mina Gaied</h1>
+        <h1>Mina Gayid</h1>
         <p class="hero-role">Patent Examiner · Dentist (BDS) · Applied AI</p>
         <p class="hero-loc">Egypt · Open to remote opportunities</p>
         <p class="hero-lede">I build tools that help people check AI results. Explore a failed agent workflow, trace a claim to its source, or see how a dental imaging model performs on test data.</p>
@@ -252,7 +247,7 @@
         </div>
       </div>
       <aside class="hero-card" aria-label="Mina's current focus">
-        <img class="avatar" src="https://raw.githubusercontent.com/minagayid/minagayid/main/assets/mina-headshot-suit.jpg" alt="Mina Gaied">
+        <img class="avatar" src="https://raw.githubusercontent.com/minagayid/minagayid/main/assets/mina-headshot-suit.jpg" alt="Mina Gayid">
         <p><strong>Current focus</strong>Agent evaluation, bounded workflow runtimes, and healthcare research with explicit evidence gates.</p>
       </aside>
     </div>
@@ -336,7 +331,7 @@
     </section>
   </main>
 
-  <footer>&copy; <span id="year"></span> Mina Gaied · Egypt</footer>
+  <footer>&copy; <span id="year"></span> Mina Gayid · Egypt</footer>
 
   <button class="assistant-toggle" id="assistantToggle" type="button" aria-expanded="false" aria-controls="assistant"><span class="assistant-pulse" aria-hidden="true"></span><span class="assistant-toggle-copy"><strong>Portfolio guide</strong><small>Local FAQ</small></span><span class="assistant-toggle-action">Open</span></button>
   <aside class="chat" id="assistant" hidden role="dialog" aria-label="Portfolio guide portfolio guide">
@@ -348,7 +343,6 @@
     </div>
   </aside>
 
-  <script src="https://js.puter.com/v2/"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -373,9 +367,11 @@
       assistant.hidden = !open;
       assistantToggle.setAttribute("aria-expanded", String(open));
       if (open) chatInput.focus();
+      else assistantToggle.focus();
     }
     assistantToggle.addEventListener("click", () => setAssistantOpen(assistant.hidden));
     assistantClose.addEventListener("click", () => setAssistantOpen(false));
+    assistant.addEventListener("keydown", (event) => { if (event.key === "Escape") setAssistantOpen(false); });
     function addMessage(text, kind) {
       const message = document.createElement("p");
       message.className = "chat-message" + (kind === "user" ? " user" : "");
