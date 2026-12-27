@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minagayid.github.io/sitemap.xml
