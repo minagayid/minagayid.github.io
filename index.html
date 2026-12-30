@@ -212,6 +212,7 @@
       .nav-links { display: flex; flex-wrap: wrap; gap: 2px 16px; max-width: 100%; }
       .nav-links a { display: inline-flex; align-items: center; min-height: 38px; }
     }
+    .nav-links a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
     .nav-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     :target { scroll-margin-top: 80px; }
   </style>
@@ -220,7 +221,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="Mina Gayid home">Mina<span>.</span>Gayid</a>
+      <a class="brand" href="#top" aria-current="page" aria-label="Mina Gayid home">Mina<span>.</span>Gayid</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
